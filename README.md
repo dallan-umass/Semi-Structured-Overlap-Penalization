@@ -5,6 +5,8 @@ NOTE: May need to switch between numpy versions while running files, as differen
 
 Link to datasets: https://huggingface.co/datasets/dallan-umass/stark/tree/main 
 
+To replicate project: either download original STaRK datasets (then run STaRK processing scripts), or download processed STaRK jsons from huggingface dataset. The query files can also be found on either the STaRK website or the huggingface dataset. Next, either re-index and re-run BM25 over the datasets with the initial BM25 run files, or download bm25_runs.json from the huggingface dataset. To run OPRR, the processed BM25 runs can be generated with get_json_for_reranking.py. Alternatively, most of the processed jsons are on huggingface, though the synthesized amazon query file couldn't be uploaded due to technical issues. Finally, OPRR can be run for re-ranking and evaluated using the final two evaluation scripts.
+
 Description of files:
 
 For processing STaRK datasets into workable format for our model and computational limits:

@@ -1,5 +1,7 @@
 # Semi-Structured-Overlap-Penalization
-GitHub for CS646 final project. Can penalizing overlapping information in semi-structured document fields improve ranking?
+GitHub for CS646 final project. Can penalizing overlapping information of semi-structured document fields during re-ranking improve retrieval performance?
+
+NOTE: May need to switch between numpy versions while running files, as different libraries (geomstats, scipy) require different numpy versions to run.
 
 Link to datasets: https://huggingface.co/datasets/dallan-umass/stark/tree/main 
 

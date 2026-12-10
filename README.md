@@ -2,3 +2,29 @@
 GitHub for CS646 final project. Can penalizing overlapping information in semi-structured document fields improve ranking?
 
 Link to datasets: https://huggingface.co/datasets/dallan-umass/stark/tree/main 
+
+Description of files:
+
+For processing STaRK datasets into workable format for our model and computational limits:
+
+  - get_stark_as_text.py: convert STaRK-prime and STaRK-mag datasets to jsons, where each line is a {doc_field : contents} dict
+  - get_amazon_as_json.py: same process for STaRK-amazon. Data size required slight tweaks to the code.
+  - check_stark_text.py: Print from the STaRK jsons, used to check if previous scripts worked as intended
+
+The jsons created by the above scripts can all be found on the huggingface at the top of this README.
+
+For initial BM25 run:
+
+  - create_bm25_index.py: index the entire corpus with bm25 (sorted by category)
+  - run_bm25.py: run bm25 on the entire corpus (sorted by category)
+  - eval_runs_bm25.py: Get evaluation metrics for bm25 over the corpus
+
+For reranking:
+
+  - get_json_for_reranking.py: Creates jsons for each (category, generated-by)--these jsons are on the huggingface dataset
+  - rerank_with_overlap_pen.py: Rerank results from bm25_runs.json (on huggingface)
+  - eval_runs_op.py: Get evaluation metrics for OPRR over the corpus
+
+Miscellaneous:
+
+  - get_qrels.py: Get query relevance judgements for the STaRK benchmark
